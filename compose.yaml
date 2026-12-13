@@ -1,0 +1,17 @@
+services:
+  guardrail:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      DB_PATH: "/app/data/guardrail.db"
+      JONAS_PASSWORD: "${JONAS_PASSWORD:-demo123}"
+      PETER_PASSWORD: "${PETER_PASSWORD:-demo123}"
+      MARK_PASSWORD: "${MARK_PASSWORD:-demo123}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-2.5-flash}"
+    volumes:
+      - ./data:/app/data

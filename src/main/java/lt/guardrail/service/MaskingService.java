@@ -1,9 +1,12 @@
-package lt.guardrail;
+package lt.guardrail.service;
+
+import lt.guardrail.model.MaskingResult;
 
 import java.util.Map;
 import java.util.HashMap;
 import java.util.regex.Pattern;
 import java.util.regex.Matcher;
+import lt.guardrail.model.TenantSettings;
 
 public class MaskingService {
 
@@ -25,17 +28,30 @@ public class MaskingService {
     private static final Pattern API_KEY_PATTERN = Pattern.compile(
             "\\b(?:sk-|AIza)[a-zA-Z0-9_-]{20,}\\b"
     );
-    public MaskingResult mask(String text) {
-
+    public MaskingResult mask(String text, TenantSettings settings) {
         Map<String, String> mapping = new HashMap<>();
 
-        text = maskByPattern(text, EMAIL_PATTERN, "EMAIL", mapping);
-        text = maskByPattern(text, API_KEY_PATTERN, "API_KEY", mapping);
-        text = maskByPattern(text, CARD_PATTERN, "CARD", mapping);
-        text = maskByPattern(text, PHONE_PATTERN, "PHONE", mapping);
-        text = maskByPattern(text, PERSONAL_CODE_PATTERN, "PERSONAL_CODE", mapping);
+        if (settings.isMaskEmails()) {
+            text = maskByPattern(text, EMAIL_PATTERN, "EMAIL", mapping);
+        }
 
-        return new MaskingResult(text, mapping);
+        if (settings.isMaskApiKeys()) {
+            text = maskByPattern(text, API_KEY_PATTERN, "API_KEY", mapping);
+        }
+
+        if (settings.isMaskCards()) {
+            text = maskByPattern(text, CARD_PATTERN, "CARD", mapping);
+        }
+
+        if (settings.isMaskPhones()) {
+            text = maskByPattern(text, PHONE_PATTERN, "PHONE", mapping);
+        }
+
+        if (settings.isMaskPersonalCodes()) {
+            text = maskByPattern(text, PERSONAL_CODE_PATTERN, "PERSONAL_CODE", mapping);
+        }
+
+        return new MaskingResult(text, Map.copyOf(mapping));
     }
 
     public String unmask(String text, Map<String, String> mapping) {

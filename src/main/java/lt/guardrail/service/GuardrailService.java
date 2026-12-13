@@ -1,4 +1,10 @@
-package lt.guardrail;
+package lt.guardrail.service;
+
+import lt.guardrail.llm.LlmClient;
+import lt.guardrail.model.LlmModel;
+import lt.guardrail.model.MaskingResult;
+import lt.guardrail.model.TenantSettings;
+import lt.guardrail.repository.TenantRepository;
 
 public class GuardrailService {
 
@@ -6,17 +12,20 @@ public class GuardrailService {
     private final PromptInjectionFilter filter;
     private final MaskingService maskingService;
     private final LlmClient llmClient;
+    private final TenantRepository tenantRepository;
 
     public GuardrailService(
             CreditService creditService,
             PromptInjectionFilter filter,
             MaskingService maskingService,
-            LlmClient llmClient
+            LlmClient llmClient,
+            TenantRepository tenantRepository
     ) {
         this.creditService = creditService;
         this.filter = filter;
         this.maskingService = maskingService;
         this.llmClient = llmClient;
+        this.tenantRepository = tenantRepository;
     }
 
     public String processRequest(
@@ -32,7 +41,10 @@ public class GuardrailService {
             throw new IllegalArgumentException("Prompt injection detected");
         }
 
-        MaskingResult result = maskingService.mask(text);
+        //System.out.println(text);
+        TenantSettings settings = tenantRepository.findTenant(tenantId).getSettings();
+        MaskingResult result = maskingService.mask(text, settings);
+        //System.out.println("Text sent to LLM: " + result.getMaskedText());
 
         String response = llmClient.generate(
                 model.getId(),

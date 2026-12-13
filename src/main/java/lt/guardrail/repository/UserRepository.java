@@ -1,4 +1,6 @@
-package lt.guardrail;
+package lt.guardrail.repository;
+
+import lt.guardrail.model.User;
 
 import java.util.Map;
 import java.util.HashMap;

@@ -1,4 +1,4 @@
-package lt.guardrail;
+package lt.guardrail.llm;
 
 public class MockLlmClient implements LlmClient {
 

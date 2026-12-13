@@ -1,4 +1,4 @@
-package lt.guardrail;
+package lt.guardrail.llm;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;

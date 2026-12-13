@@ -1,4 +1,4 @@
-package lt.guardrail;
+package lt.guardrail.model;
 
 import java.util.Map;
 

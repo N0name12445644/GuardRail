@@ -1,4 +1,7 @@
-package lt.guardrail;
+package lt.guardrail.service;
+
+import lt.guardrail.repository.UserRepository;
+import lt.guardrail.model.User;
 
 public class CreditService {
 

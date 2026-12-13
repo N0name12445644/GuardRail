@@ -1,9 +1,10 @@
-package lt.guardrail;
+package lt.guardrail.model;
 
 public class Tenant {
 
     private final int id;
     private final String name;
+    private final TenantSettings settings = new TenantSettings();
 
     public Tenant(int id, String name) {
         this.id = id;
@@ -16,5 +17,9 @@ public class Tenant {
 
     public String getName() {
         return name;
+    }
+
+    public TenantSettings getSettings() {
+        return settings;
     }
 }

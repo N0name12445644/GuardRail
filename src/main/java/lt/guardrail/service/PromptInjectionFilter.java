@@ -1,4 +1,4 @@
-package lt.guardrail;
+package lt.guardrail.service;
 
 import java.util.List;
 import java.util.Locale;
