@@ -1,3 +1,4 @@
+
 package lt.guardrail.service;
 
 import lt.guardrail.llm.LlmClient;
@@ -41,10 +42,8 @@ public class GuardrailService {
             throw new IllegalArgumentException("Prompt injection detected");
         }
 
-        //System.out.println(text);
         TenantSettings settings = tenantRepository.findTenant(tenantId).getSettings();
         MaskingResult result = maskingService.mask(text, settings);
-        //System.out.println("Text sent to LLM: " + result.getMaskedText());
 
         String response = llmClient.generate(
                 model.getId(),
@@ -59,7 +58,32 @@ public class GuardrailService {
                 response,
                 result.getMapping()
         );
+/*
+        System.out.println();
+        System.out.println("==================================================");
+        System.out.println("                 LLM GUARDRAIL DEMO");
+        System.out.println("==================================================");
 
+        System.out.println();
+        System.out.println("1. ORIGINAL USER INPUT:");
+        System.out.println(text);
+
+        System.out.println();
+        System.out.println("2. TEXT SENT TO GEMINI (MASKED):");
+        System.out.println(result.getMaskedText());
+
+        System.out.println();
+        System.out.println("3. GEMINI RESPONSE (BEFORE UNMASKING):");
+        System.out.println(response);
+
+        System.out.println();
+        System.out.println("4. FINAL RESPONSE (RESTORED):");
+        System.out.println(restoredResponse);
+
+        System.out.println();
+        System.out.println("==================================================");
+        System.out.println();
+*/
         creditService.deductCredits(tenantId, userId, model.getCost());
 
         return restoredResponse;
